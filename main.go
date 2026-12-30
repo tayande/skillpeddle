@@ -11,7 +11,7 @@ import (
 	"skillpeddle/internal/handlers"
 )
 
-// files holds the pages and styles inside the built program.
+// files keeps the pages and styles inside the program, so they are never missing on the server.
 //
 //go:embed templates static
 var files embed.FS
@@ -27,12 +27,12 @@ func main() {
 		port = "3000"
 	}
 
-	server := &http.Server{
+	server := http.Server{
 		Addr:              ":" + port,
 		Handler:           site,
-		ReadHeaderTimeout: 5 * time.Second,
+		ReadHeaderTimeout: 5 * time.Second, // stops slow connections from staying open
 	}
 
-	log.Printf("SkillPeddle is running on port %s", port)
+	log.Println("SkillPeddle is running on port", port)
 	log.Fatal(server.ListenAndServe())
 }
