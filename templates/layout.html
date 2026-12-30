@@ -1,0 +1,22 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} | {{.AppName}}</title>
+  <meta name="description" content="Choose a skill and the time you have. Get a clear daily plan to learn it.">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="/">{{.AppName}}</a>
+  </header>
+  <main id="main">
+    {{template "content" .}}
+  </main>
+  <footer class="site-footer">
+    <p>{{.AppName}}. Learn one step at a time.</p>
+  </footer>
+</body>
+</html>{{end}}
